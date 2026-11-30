@@ -2,9 +2,15 @@
 
 My solutions to [LeetCode](https://leetcode.com/) problems written in Python.
 
+<<<<<<< before updating
 ## Project Structure
 
 Each problem is a separate module with its own test file.
+=======
+## Development
+
+Requires [uv](https://docs.astral.sh/uv/) and Python 3.15.
+>>>>>>> after updating
 
 ```text
 src/leetcode_python/
@@ -26,7 +32,11 @@ make check   # format, lint, types, tests
 make help    # all commands
 ```
 
+<<<<<<< before updating
 Run tests for a single problem:
+=======
+The project is generated from the `python-template` [copier](https://copier.readthedocs.io) template. To update it to the latest template version:
+>>>>>>> after updating
 
 ```bash
 uv run pytest tests/test_p0001_two_sum.py
