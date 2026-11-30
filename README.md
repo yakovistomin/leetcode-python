@@ -4,67 +4,38 @@ My solutions to [LeetCode](https://leetcode.com/) problems written in Python.
 
 ## Project Structure
 
-Each problem is implemented in a separate module with corresponding tests.
+Each problem is a separate module with its own test file.
 
 ```text
-solutions/
+src/leetcode_python/
 ├── p0001_two_sum.py
 ├── p0002_add_two_numbers.py
 └── ...
+tests/
+├── test_p0001_two_sum.py
+└── ...
 ```
 
-## Setup
+## Development
 
-Install dependencies using [uv](https://docs.astral.sh/uv/):
+Requires [uv](https://docs.astral.sh/uv/) and Python 3.15.
 
 ```bash
-uv sync
+make setup   # dependencies and git hooks
+make check   # format, lint, types, tests
+make help    # all commands
 ```
 
-## Testing
-
-Run all tests:
-
-```bash
-uv run pytest
-```
-
-Run tests for a specific problem:
+Run tests for a single problem:
 
 ```bash
 uv run pytest tests/test_p0001_two_sum.py
 ```
 
-## Code Quality
+Checks: Ruff (lint and format), mypy (strict), pytest. They run in pre-commit and in GitHub Actions; dependencies are updated by Renovate.
 
-The project uses:
-
-- **Ruff** — linting and formatting.
-- **Mypy** — static type checking.
-- **Pytest** — testing.
-- **pre-commit** — automated checks before commits.
-- **GitHub Actions** — continuous integration.
-
-Run the linter:
+The project is generated from the `python-template` copier template. To update it to the latest template version:
 
 ```bash
-uv run ruff check .
-```
-
-Check formatting:
-
-```bash
-uv run ruff format --check .
-```
-
-Run type checking:
-
-```bash
-uv run mypy .
-```
-
-Run all pre-commit hooks:
-
-```bash
-uv run pre-commit run --all-files
+make update-template
 ```
