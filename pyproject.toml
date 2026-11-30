@@ -9,9 +9,9 @@ dependencies = []
 
 [dependency-groups]
 dev = [
-    "hypothesis>=6.170.16",
+    "hypothesis>=6.170.17",
     "ipdb>=0.13.13",
-    "ipython>=9.18.1",
+    "ipython>=9.19.1",
     "mypy>=2.4.1",
     "pre-commit>=4.7.0",
     "pytest>=9.2.0",
