@@ -1,7 +1,10 @@
-import pytest
-from hypothesis import given, strategies as st
+from __future__ import annotations
 
-from solutions.p0011_container_with_most_water import Solution
+import pytest
+from hypothesis import given
+from hypothesis import strategies as st
+
+from leetcode_python.p0011_container_with_most_water import Solution
 
 
 def brute_force_max_area(height: list[int]) -> int:

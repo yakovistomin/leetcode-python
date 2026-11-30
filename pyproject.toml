@@ -1,67 +1,73 @@
 [project]
 name = "leetcode-python"
 version = "0.1.0"
-description = "Leetcode problem solutions"
+description = "LeetCode problem solutions"
 readme = "README.md"
-authors = [{ name = "Yakov Istomin", email = "yakov@istomin.me" }]
 requires-python = ">=3.15"
 dependencies = []
 
 [dependency-groups]
 dev = [
-    "hypothesis>=6.170.11",
-    "ipdb>=0.13.13",
-    "ipython>=9.17.1",
-    "mypy>=2.4.0",
-    "pre-commit>=4.7.0",
-    "pytest>=9.1.1",
-    "ruff>=0.17.2",
+  "hypothesis>=6.170.11",
+  "ipdb>=0.13.13",
+  "ipython>=9.17.1",
+  "mypy>=2.4",
+  "pytest>=9.2",
+  "ruff>=0.17",
 ]
 
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14"]
+build-backend = "uv_build"
+
 [tool.uv]
-package = false
 required-version = ">=0.13.7"
 
 [tool.ruff]
 line-length = 120
 target-version = "py315"
-src = [".", "solutions"]
+src = ["src", "tests"]
 
 [tool.ruff.lint]
 select = ["ALL"]
-ignore = ["CPY001", "D1", "EM101", "TRY003"]
+ignore = [
+  # Conflict with the formatter
+  "COM812",
+  "ISC001",
+  # Docstrings only where the "why" is not obvious
+  "D",
+  # No copyright headers
+  "CPY",
+  # Exceptions carry their own messages
+  "EM101",
+  "EM102",
+  "TRY003",
+  # TODO format is enforced by TD; TODOs themselves are allowed
+  "FIX002",
+]
 
-[tool.ruff.lint.pydocstyle]
-convention = "google"
+[tool.ruff.lint.flake8-quotes]
+inline-quotes = "single"
 
 [tool.ruff.lint.per-file-ignores]
-"solutions/**" = ["N802"]
-"tests/**" = ["N802", "S101", "PLR2004", "S101", "FBT001"]
+"scripts/**" = ["INP001", "PLR0911"]
+"src/**" = ["N802"]
+"tests/**/*.py" = ["S101", "PLR2004", "SLF001", "INP001", "N802", "FBT001"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 8
 
 [tool.ruff.lint.isort]
-combine-as-imports = true
-force-single-line = false
-lines-after-imports = 2
-known-first-party = ["solutions"]
+known-first-party = ["leetcode_python", "tests"]
+required-imports = ["from __future__ import annotations"]
 
 [tool.ruff.format]
 quote-style = "single"
-docstring-code-format = true
-
-[tool.ruff.lint.flake8-quotes]
-inline-quotes = 'single'
 
 [tool.mypy]
-python_version = "3.15"
 strict = true
-warn_unreachable = true
-pretty = true
-exclude = ["^\\.venv/", "^build/"]
+python_version = "3.15"
+mypy_path = "src"
 
-[[tool.mypy.overrides]]
-module = "tests.*"
-disallow_untyped_defs = false
-
-[tool.pytest]
+[tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = ["--strict-markers", "--strict-config", "-ra"]

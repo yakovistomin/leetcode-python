@@ -1,5 +1,6 @@
-import string
+from __future__ import annotations
 
+import string
 
 INT_MAX = 2_147_483_647
 INT_MIN = -2_147_483_648

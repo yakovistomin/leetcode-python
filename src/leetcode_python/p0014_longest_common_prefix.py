@@ -1,3 +1,6 @@
+from __future__ import annotations
+
+
 class Solution:
     def longestCommonPrefix(self, strs: list[str]) -> str:
         result = []

@@ -1,0 +1,8 @@
+# Changes here will be overwritten by Copier; NEVER EDIT MANUALLY
+_commit: v0.4.3
+_src_path: git@github.com:yakovistomin/python-template.git
+create_github_repo: false
+description: LeetCode problem solutions
+package_name: leetcode_python
+project_name: leetcode-python
+use_agents: false

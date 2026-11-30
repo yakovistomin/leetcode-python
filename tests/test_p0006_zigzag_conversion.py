@@ -1,11 +1,14 @@
+from __future__ import annotations
+
 import string
 from collections import Counter
 from typing import Protocol
 
 import pytest
-from hypothesis import given, strategies as st
+from hypothesis import given
+from hypothesis import strategies as st
 
-from solutions.p0006_zigzag_conversion import IndexSolution, SimulationSolution
+from leetcode_python.p0006_zigzag_conversion import IndexSolution, SimulationSolution
 
 
 class ZigzagSolutionProtocol(Protocol):

@@ -1,11 +1,13 @@
+from __future__ import annotations
+
 import string
 from typing import Protocol
 
 import pytest
-from hypothesis import assume, given, strategies as st
+from hypothesis import assume, given
+from hypothesis import strategies as st
 
-from solutions.p0009_palindrome_number import CompareEndsSolution, ReverseHalfSolution
-
+from leetcode_python.p0009_palindrome_number import CompareEndsSolution, ReverseHalfSolution
 
 INT_MIN = -(2**31)
 INT_MAX = 2**31 - 1

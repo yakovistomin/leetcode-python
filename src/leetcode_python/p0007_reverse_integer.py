@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 MAX_INT_DIV_10 = 214_748_364
 MIN_LAST_DIGIT = -8
 MAX_LAST_DIGIT = 7

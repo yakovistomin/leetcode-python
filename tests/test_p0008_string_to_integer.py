@@ -1,10 +1,12 @@
+from __future__ import annotations
+
 import re
 
 import pytest
-from hypothesis import given, strategies as st
+from hypothesis import given
+from hypothesis import strategies as st
 
-from solutions.p0008_string_to_integer import Solution
-
+from leetcode_python.p0008_string_to_integer import Solution
 
 INT_MIN = -(2**31)
 INT_MAX = 2**31 - 1

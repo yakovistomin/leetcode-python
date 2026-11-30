@@ -1,6 +1,8 @@
+from __future__ import annotations
+
 import pytest
 
-from solutions.p0014_longest_common_prefix import Solution
+from leetcode_python.p0014_longest_common_prefix import Solution
 
 
 @pytest.mark.parametrize(

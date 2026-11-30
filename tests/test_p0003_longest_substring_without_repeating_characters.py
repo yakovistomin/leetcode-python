@@ -1,7 +1,10 @@
-import pytest
-from hypothesis import given, settings, strategies as st
+from __future__ import annotations
 
-from solutions.p0003_longest_substring_without_repeating_characters import Solution
+import pytest
+from hypothesis import given, settings
+from hypothesis import strategies as st
+
+from leetcode_python.p0003_longest_substring_without_repeating_characters import Solution
 
 
 @pytest.mark.parametrize(

@@ -13,38 +13,24 @@ permissions:
   contents: read
 
 jobs:
-  check:
-    name: ${{ matrix.name }}
+  lint:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - name: Ruff
-            run: |
-              status=0
-              uv run ruff check . || status=1
-              uv run ruff format --check . || status=1
-              exit "$status"
-          - name: Mypy
-            run: uv run mypy .
-          - name: Tests
-            run: uv run pytest
-
     steps:
-      - uses: actions/checkout@v7
-
-      - uses: astral-sh/setup-uv@v10.3.3
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           enable-cache: true
+      - run: uv sync --locked
+      - run: scripts/check.sh lint
 
-      - name: Install Python
-        run: uv python install
-
-      - name: Install dependencies
-        run: uv sync --locked
-
-      - name: Run ${{ matrix.name }}
-        run: ${{ matrix.run }}
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - run: scripts/check.sh test

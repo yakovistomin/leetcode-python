@@ -1,3 +1,6 @@
+from __future__ import annotations
+
+
 class Solution:
     def twoSum(self, nums: list[int], target: int) -> list[int]:
         index: dict[int, int] = {}

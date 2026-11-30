@@ -1,7 +1,10 @@
-import pytest
-from hypothesis import given, strategies as st
+from __future__ import annotations
 
-from solutions.p0002_add_two_numbers import Solution, build_linked_list, linked_list_to_list
+import pytest
+from hypothesis import given
+from hypothesis import strategies as st
+
+from leetcode_python.p0002_add_two_numbers import Solution, build_linked_list, linked_list_to_list
 
 
 @pytest.mark.parametrize(

@@ -1,9 +1,12 @@
+from __future__ import annotations
+
 from typing import Protocol
 
 import pytest
-from hypothesis import given, strategies as st
+from hypothesis import given
+from hypothesis import strategies as st
 
-from solutions.p0005_longest_palindrome import DynamicProgrammingSolution, ExpandFromCenterSolution
+from leetcode_python.p0005_longest_palindrome import DynamicProgrammingSolution, ExpandFromCenterSolution
 
 
 class LongestPolindromeSolutionProtocol(Protocol):

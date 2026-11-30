@@ -1,3 +1,6 @@
+from __future__ import annotations
+
+
 class ListNode:
     def __init__(self, val: int = 0, next: ListNode | None = None) -> None:  # noqa: A002
         self.val = val

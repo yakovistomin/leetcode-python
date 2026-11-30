@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 ROMAN_INT_MAP = (
     ('M', 1000),
     ('CM', 900),

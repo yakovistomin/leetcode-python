@@ -1,3 +1,6 @@
+from __future__ import annotations
+
+
 class ExpandFromCenterSolution:
     def longestPalindrome(self, s: str) -> str:
         n = len(s)

@@ -1,3 +1,6 @@
+from __future__ import annotations
+
+
 class IndexSolution:
     def convert(self, s: str, num_rows: int) -> str:
         if num_rows == 1 or num_rows >= len(s):
