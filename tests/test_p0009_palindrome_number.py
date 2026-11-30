@@ -4,8 +4,7 @@ import string
 from typing import Protocol
 
 import pytest
-from hypothesis import assume, given
-from hypothesis import strategies as st
+from hypothesis import assume, given, strategies as st
 
 from leetcode_python.p0009_palindrome_number import CompareEndsSolution, ReverseHalfSolution
 

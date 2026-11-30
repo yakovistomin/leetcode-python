@@ -29,3 +29,12 @@ test: ## Run tests
 .PHONY: lock
 lock: ## Upgrade all dependencies in uv.lock
 	uv lock --upgrade
+
+.PHONY: update-template
+update-template: ## Update the project from python-template (commit your changes first)
+	uvx copier update --trust $(COPIER_ARGS)
+	uv lock
+	@if grep -rIln '^<<<<<<< ' --exclude-dir=.git --exclude-dir=.venv . ; then \
+		echo 'Resolve the conflicts above, then run make check'; exit 1; \
+	fi
+	@echo 'Review git diff, then run make check and commit'
