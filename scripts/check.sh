@@ -4,7 +4,7 @@
 # With --hook (Claude Code Stop hook): exits 2 on failure, which makes Claude Code feed stderr
 # back to the agent. Skips when the working tree has no changes or already passed in this state,
 # and stops blocking after three failures in a row so an unfixable check can't loop forever.
-# With --verbose (or VERBOSE=1, e.g. `make check VERBOSE=1`): also prints output of passed checks.
+# With --verbose (or VERBOSE=1, e.g. `just check --verbose`): also prints output of passed checks.
 set -uo pipefail
 
 hook=false

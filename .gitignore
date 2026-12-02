@@ -27,3 +27,6 @@ htmlcov/
 .idea/
 .vscode/*
 !.vscode/extensions.json
+
+# Dependency graph from just di-graph
+di-graph*.html
