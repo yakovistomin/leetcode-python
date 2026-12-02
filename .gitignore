@@ -16,6 +16,7 @@ htmlcov/
 
 # Env and secrets
 .env
+.envrc
 .env.*
 !.env.example
 

@@ -37,8 +37,19 @@ update-template:
 
 # Create a private GitHub repository named after this directory and push
 [group('project')]
-publish:
+publish: && labels
     gh repo create --private --source . --push
+
+# Create or update the type and priority issue labels on GitHub
+[group('project')]
+labels:
+    gh label create type:feature --force --color 1d76db --description 'New capability or improvement'
+    gh label create type:bug --force --color d73a4a --description 'Something does not work as expected'
+    gh label create type:chore --force --color c5def5 --description 'Maintenance: dependencies, tooling, refactoring'
+    gh label create type:docs --force --color 0075ca --description 'Documentation only'
+    gh label create priority:p1 --force --color b60205 --description 'Urgent'
+    gh label create priority:p2 --force --color fbca04 --description 'Soon'
+    gh label create priority:p3 --force --color 0e8a16 --description 'Someday'
 
 # Run all checks: format, lint, types, tests (`lint`, `test`, `--verbose` narrow or widen them)
 [group('quality')]

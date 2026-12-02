@@ -1,0 +1,51 @@
+name: Задача
+description: Новая возможность, доработка или техническая задача
+labels: [type:feature]
+body:
+  - type: markdown
+    attributes:
+      value: Заголовок — на английском, в повелительном наклонении (`Add LinkedIn backoff on HTTP 429`). Текст — на русском. Решение не описывай, его предложит архитектор; свои ограничения укажи в «Ограничениях».
+  - type: textarea
+    id: why
+    attributes:
+      label: Зачем
+      description: Проблема или ценность с точки зрения пользователя или системы.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Что должно работать
+      description: Поведение после задачи, сценарии, граничные случаи.
+    validations:
+      required: true
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Вне рамок
+  - type: textarea
+    id: done
+    attributes:
+      label: Критерии готовности
+      description: Проверяемые снаружи утверждения.
+      value: "- [ ] "
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Ограничения
+  - type: textarea
+    id: depends-on
+    attributes:
+      label: Зависит от
+      description: "#N — что от неё нужно."
+  - type: textarea
+    id: context
+    attributes:
+      label: Контекст
+      description: Ссылки на код, документы, прошлые задачи и PR.
+  - type: textarea
+    id: questions
+    attributes:
+      label: Открытые вопросы

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Runs the project checks in parallel and reports every failure at once.
 #   scripts/check.sh [--hook] [--verbose] [all|lint|test]
-# With --hook (Claude Code Stop hook): exits 2 on failure, which makes Claude Code feed stderr
-# back to the agent. Skips when the working tree has no changes or already passed in this state,
+# With --hook (the Stop hook of Claude Code and Codex): exits 2 on failure, which makes the agent
+# get stderr back, and keeps stdout empty because Codex rejects plain text there. Skips when the working tree has no changes or already passed in this state,
 # and stops blocking after three failures in a row so an unfixable check can't loop forever.
 # With --verbose (or VERBOSE=1, e.g. `just check --verbose`): also prints output of passed checks.
 set -uo pipefail
@@ -28,6 +28,7 @@ out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 
 if $hook; then
+  exec 1>&2
   git_dir=$(git rev-parse --absolute-git-dir 2>/dev/null) || exit 0
   # Hash the whole working tree (untracked files included) through a scratch index,
   # leaving the real index alone.

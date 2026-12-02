@@ -1,0 +1,51 @@
+name: Баг
+description: Что-то работает не так, как ожидалось
+labels: [type:bug]
+body:
+  - type: markdown
+    attributes:
+      value: Заголовок — на английском, в повелительном наклонении (`Fix duplicate vacancies after retry`). Текст — на русском. Без секретов и персональных данных в логах.
+  - type: textarea
+    id: what
+    attributes:
+      label: Что происходит
+      description: Что сломано и на кого влияет.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Как воспроизвести
+      description: Шаги и частота — всегда, иногда, один раз.
+      value: "1. "
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Ожидалось
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: На самом деле
+      description: Ошибки, логи, трейсбеки.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Окружение
+      description: Локально, CI или прод; версия или коммит; что менялось перед этим.
+  - type: textarea
+    id: done
+    attributes:
+      label: Критерии готовности
+      value: "- [ ] Тест, который воспроизводит баг, падает до исправления и проходит после."
+  - type: textarea
+    id: context
+    attributes:
+      label: Контекст
+      description: Ссылки на код, связанные задачи; гипотезы о причине — помеченные как гипотезы.
