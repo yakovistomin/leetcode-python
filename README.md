@@ -32,7 +32,7 @@ Run tests for a single problem:
 uv run pytest tests/test_p0001_two_sum.py
 ```
 
-Checks: Ruff (lint and format), mypy (strict), pytest. They run in pre-commit and in GitHub Actions; dependencies are updated by Renovate.
+Checks: Ruff (lint and format), ty (strict rules), pytest. They run in pre-commit and in GitHub Actions; dependencies are updated by Renovate.
 
 The project is generated from the `python-template` [copier](https://copier.readthedocs.io) template. To update it to the latest template version:
 

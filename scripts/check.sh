@@ -57,7 +57,7 @@ start() {
 if [ "$group" != test ]; then
   start 'ruff format' uv run --no-sync ruff format --check .
   start 'ruff check' uv run --no-sync ruff check .
-  start 'mypy' uv run --no-sync mypy src tests scripts
+  start 'ty' uv run --no-sync ty check
   # shellcheck disable=SC2046
   start 'class member order' uv run --no-sync python scripts/validate_class_member_order.py \
     $(git ls-files --cached --others --exclude-standard '*.py')

@@ -26,9 +26,9 @@ repos:
         entry: uv run ruff format
         language: system
         types_or: [python, pyi]
-      - id: mypy
-        name: mypy
-        entry: uv run mypy src tests scripts
+      - id: ty
+        name: ty
+        entry: uv run ty check
         language: system
         pass_filenames: false
         types: [python]
