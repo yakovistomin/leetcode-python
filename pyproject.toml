@@ -63,6 +63,9 @@ required-imports = ["from __future__ import annotations"]
 quote-style = "single"
 docstring-code-format = true
 
+[tool.ty.environment]
+root = ["./src"]
+
 [tool.ty.src]
 include = ["src", "tests", "scripts"]
 
